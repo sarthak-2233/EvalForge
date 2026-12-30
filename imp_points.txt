@@ -1,0 +1,142 @@
+before moving forward why we are using both langchain and llamaindex
+Excellent question. This is exactly the kind of architectural decision a senior AI engineer should challenge before writing code.
+
+Short answer: We are using both LangChain and LlamaIndex to understand their different approaches to building RAG systems and evaluate whether one performs better for our use case. We are not using both because a production application necessarily needs both.
+
+Let's understand the reasoning.
+
+1. What problem do these frameworks solve?
+Imagine you're building a customer-support AI assistant.
+
+You need to:
+
+Load company documents.
+
+Split documents into chunks.
+
+Convert chunks into embeddings.
+
+Store embeddings in a vector database.
+
+Retrieve relevant information.
+
+Pass retrieved information to an LLM.
+
+Generate an answer.
+
+You could write all of this yourself, but frameworks provide reusable abstractions.
+
+Both frameworks support this workflow, but their design philosophies differ.
+
+
+
+------------------------------------------------------
+LangChain vs LlamaIndex
+
+
+LangChain
+
+Application-centric framework
+LangChain focuses on building applications and workflows around LLMs.
+
+Think of it as a toolkit for connecting different components.
+
+Typical strengths:
+- LLM integrations.
+- Prompt management.
+- Chains and application workflows.
+- Tool calling and agents.
+- Retrievers and integrations.
+- Application orchestration.
+Example architecture:
+Documents
+Text Splitter
+Retriever
+Prompt + LLM
+Answer
+Documentation: LangChain.
+
+
+LlamaIndex
+
+Data-centric framework
+LlamaIndex focuses on connecting external data to LLM applications.
+
+Think of it as a toolkit for transforming your data into something an LLM can retrieve and use.
+
+Typical strengths:
+- Data connectors and ingestion.
+- Document parsing.
+- Nodes and transformations.
+- Index construction.
+- Retrieval and query engines.
+- Data-centric RAG workflows.
+Example architecture:
+Documents
+Document Nodes
+Vector Index
+Retriever + Query Engine
+Answer
+Documentation: LlamaIndex.
+
+3. Why compare both in EvalForge?
+This is where our project becomes more meaningful.
+
+We can build two RAG implementations using identical data and evaluate them against the same golden dataset.
+Our comparative experiment
+Same knowledge base
+
+Return, refund and shipping policies
+
+Pipeline A
+LangChain
+Retrieval + generation
+
+
+Pipeline B
+LlamaIndex
+Retrieval + generation
+
+
+
+EvalForge evaluation engine
+
+Same questions, references, model and evaluation metrics.
+
+Pipeline A results
+- Recall@5
+- MRR
+- Correctness
+- Faithfulness
+- Latency
+
+
+Pipeline B results
+- Recall@5
+- MRR
+- Correctness
+- Faithfulness
+- Latency
+
+
+
+
+We can then investigate:
+- Does one retrieve more relevant documents?
+- Does one produce more faithful answers?
+- Does one handle ambiguous questions better?
+- Which one has lower latency?
+- Which one is easier to maintain?
+Important: We must not assume either framework performs better. The results will tell us.
+4. Would a real company use both?
+Usually, a company would choose one framework, use custom Python components, or combine selected components where there is a clear benefit.
+
+Using both throughout one production pipeline can introduce:
+- Duplicate abstractions.
+- More dependencies.
+- Harder debugging.
+- More complex maintenance.
+- Additional integration overhead.
+A senior engineer should avoid unnecessary complexity.
+
+For EvalForge, however, using both as separate implementations is justified because our goal is comparative evaluation.
