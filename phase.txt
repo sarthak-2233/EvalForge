@@ -1,0 +1,23 @@
+Development milestones
+1. Phase 0 — Environment and project setup
+   
+   Create repository, install dependencies, configure environment, understand the project.
+   Start here
+2. Phase 1 — Build a working RAG system
+   
+   Ingest documents, create chunks, generate embeddings, retrieve context, generate answers.
+3. Phase 2 — Build evaluation metrics
+   
+   Implement Recall@K, Precision@K, MRR and basic answer evaluation.
+4. Phase 3 — Build LLM-as-a-Judge
+   
+   Create rubrics, evaluate responses, validate judge reliability.
+5. Phase 4 — Experiment tracking
+   
+   Compare prompt versions and models, identify regressions.
+6. Phase 5 — Dashboard
+   
+   Visualize quality metrics, failed cases and evaluation history.
+7. Phase 6 — CI/CD and portfolio
+   
+   Automated evaluation, release gates, documentation and GitHub presentation.
