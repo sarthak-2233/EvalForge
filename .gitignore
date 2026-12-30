@@ -1,8 +1,9 @@
 .venv/
 __pycache__/
 *.pyc
-.env
+*.env
 .pytest_cache/
 chroma_db/
 reports/*.json
 .DS_Store
+.env.example
