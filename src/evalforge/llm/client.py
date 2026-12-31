@@ -3,7 +3,7 @@ import httpx
 
 
 class OllamaClient:
-    """Client for communicating with a locally running Ollama server."""
+    """Client for communicating with a local Ollama server."""
 
     def __init__(
         self,
@@ -14,12 +14,15 @@ class OllamaClient:
         self.base_url = base_url.rstrip("/")
 
     def generate(self, prompt: str) -> str:
-        """Send a prompt to Ollama and return the generated answer."""
+        """Send a prompt to Ollama and return its response."""
 
         payload = {
             "model": self.model,
             "messages": [
-                {"role": "user", "content": prompt}
+                {
+                    "role": "user",
+                    "content": prompt,
+                }
             ],
             "stream": False,
         }
@@ -30,9 +33,11 @@ class OllamaClient:
                 json=payload,
                 timeout=120.0,
             )
+
             response.raise_for_status()
 
             result = response.json()
+
             return result["message"]["content"]
 
         except httpx.HTTPError as exc:
